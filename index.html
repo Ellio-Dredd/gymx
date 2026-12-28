@@ -4,71 +4,198 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Train with me on Gym-X</title>
-<meta name="description" content="See each other's week and cheer each other on.">
+<meta name="description" content="Plan your workouts, log every set and cheer your friends on.">
 <meta property="og:title" content="Train with me on Gym-X">
-<meta property="og:description" content="See each other's week and cheer each other on.">
-<meta property="og:image" content="https://ellio-dredd.github.io/gymx/preview.png">
+<meta property="og:description" content="Plan your workouts, log every set and cheer your friends on.">
+<meta property="og:image" content="https://ellio-dredd.github.io/gymx/preview.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="icon.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-*{box-sizing:border-box;margin:0}
-body{background:#000;color:#f5f2ee;font:17px/1.45 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
-main{width:100%;max-width:420px}
-svg{width:100%;height:auto;display:block;margin-bottom:28px}
-h1{font-size:36px;line-height:1.08;letter-spacing:-.02em;font-weight:650}
-p{color:#a39e98;margin-top:8px}
-.code{background:#151515;border-radius:24px;padding:18px;margin-top:22px;text-align:center}
-.code b{display:block;color:#f5f2ee;font-size:32px;letter-spacing:.02em}
-a.button{display:block;text-align:center;text-decoration:none;font-weight:600;font-size:18px;padding:18px;border-radius:18px;margin-top:12px;background:#282624;color:#f5f2ee}
-a.main{background:#ff6a3d;color:#1a0a04;margin-top:18px}
-a:focus-visible{outline:3px solid #f5f2ee;outline-offset:3px}
-ol{color:#a39e98;padding-left:22px;margin-top:22px}
-li+li{margin-top:6px}
-section{border-top:1px solid #282624;margin-top:28px;padding-top:22px}
-h2{font-size:20px;font-weight:650}
-ul{color:#a39e98;padding-left:22px;margin-top:10px}
-ul b{color:#f5f2ee;font-weight:600}
-section p{font-size:15px;margin-top:14px}
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--ink:#f5f2ee;--soft:#a8a39d;--card:#151515;--hot:#ff6a3d;--dark:#1a0a04}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
 [hidden]{display:none!important}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(20px,4vw)}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px)}
+h2{font-size:clamp(34px,5vw,56px)}
+h3{font-size:24px;letter-spacing:-.02em}
+p{text-wrap:pretty}
+.hero p{text-wrap:balance}
+h1 span{white-space:nowrap}
+.soft{color:var(--soft)}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border-radius:20px;font-weight:600;font-size:18px;text-decoration:none;background:#282624;color:var(--ink);transition:transform .15s}
+.button:active{transform:scale(.97)}
+.main{background:var(--hot);color:var(--dark)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+header{display:flex;align-items:center;gap:12px;padding-block:18px;font-weight:600;font-size:20px;letter-spacing:-.02em}
+header img{border-radius:10px}
+header a{margin-left:auto;color:var(--ink);font-size:16px;letter-spacing:0;text-decoration:none;padding:10px 0}
+
+.hero{text-align:center;overflow:clip}
+.hero .wrap{padding-top:clamp(20px,4vh,48px)}
+.hero .soft{font-size:clamp(17px,2vw,20px);max-width:34em;margin:16px auto 0}
+.code{display:inline-block;background:var(--card);border-radius:24px;padding:14px 34px 16px;margin-top:22px;color:var(--soft)}
+.code b{display:block;color:var(--ink);font-size:34px;line-height:1.15;font-weight:600;letter-spacing:.02em}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.hero .size{font-size:15px;margin-top:14px}
+
+/* The bar on the app's own screen carries on across the page. */
+.lift{--w:min(74vw,350px);position:relative;margin-top:44px;height:calc(var(--w)*1.6);overflow:clip}
+.lift .bar{position:absolute;inset-inline:0;top:calc(var(--w)*.522);height:calc(var(--w)*.0305);transform:translateY(-50%);background:linear-gradient(#dcd8d2 32%,#8d8a86 32%)}
+.phone{border:7px solid #2c2a28;border-radius:44px;overflow:hidden;background:#000}
+.phone img{width:100%}
+.lift .phone{position:absolute;left:50%;top:0;width:var(--w);margin-left:calc(var(--w)/-2)}
+.side{position:absolute;top:calc(var(--w)*.522);left:calc(50% + var(--w)/2 + 26px);display:flex;align-items:center;gap:8px;transform:translateY(-50%)}
+.side.l{left:auto;right:calc(50% + var(--w)/2 + 26px);flex-direction:row-reverse}
+.side i{display:block;border-radius:12px;width:58px;height:300px;background:linear-gradient(90deg,#ff936f 14%,#ff6a3d 14% 74%,#d04f27 74%);animation:slide .7s cubic-bezier(.2,.9,.25,1) both}
+.side i+i{width:44px;height:210px;background:linear-gradient(90deg,#fff 14%,#e8e5e0 14% 72%,#b5b0a9 72%);animation-delay:.1s}
+.side i+i+i{width:26px;height:124px;background:linear-gradient(90deg,#5a5550 70%,#3f3b37 70%);animation-delay:.2s}
+@keyframes slide{from{transform:translateX(60vw)}}
+.l i{animation-name:slidel}
+@keyframes slidel{from{transform:translateX(-60vw)}}
+
+.band{padding-block:clamp(64px,9vw,120px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.tile{background:var(--card);border-radius:32px;padding:28px 28px 0;overflow:hidden;display:flex;flex-direction:column}
+.tile p{color:var(--soft);margin:8px 0 28px}
+.tile .phone{margin-top:auto;height:400px;border-bottom:0;border-radius:36px 36px 0 0}
+.tile .low{border:7px solid #2c2a28;border-top:0;border-radius:0 0 36px 36px;order:-1;margin:-28px 0 28px;display:flex;align-items:flex-end}
+.tile .low~p{margin-bottom:28px}
+
+.hot{background:var(--hot);color:var(--dark);overflow:clip}
+.hot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:64px;align-items:center}
+.hot p{font-size:19px;margin-top:18px;max-width:30em}
+.pals{display:grid;grid-template-columns:repeat(6,minmax(0,72px));gap:12px;margin-top:32px}
+.pals img{border-radius:50%;box-shadow:0 0 0 3px var(--dark)}
+.hot .phone{border-color:var(--dark);margin-block:calc(clamp(64px,9vw,120px)*-.55)}
+.hot small{display:block;font-size:16px;margin-top:28px;padding-top:20px;border-top:2px solid var(--dark);max-width:34em}
+
+.new{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px}
+.new dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+dt{font-weight:600;font-size:20px;letter-spacing:-.01em}
+dd{color:var(--soft);margin-top:4px}
+
+.paper{background:var(--ink);color:#12100f}
+.paper ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:40px 0}
+.paper li{counter-increment:n}
+.paper li::before{content:counter(n);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#12100f;color:var(--ink);font-weight:600;font-size:20px;margin-bottom:16px}
+.paper li p,.paper .note{color:#5a5550;margin-top:6px}
+.paper .note{max-width:44em;margin-top:22px}
+.paper a:focus-visible{outline-color:#12100f}
+footer{padding-block:28px 36px;color:var(--soft);font-size:15px}
+
+@media(max-width:860px){
+ .three,.hot .wrap,.new,.paper ol{grid-template-columns:minmax(0,1fr)}
+ .tile .phone{width:100%;max-width:340px;margin-inline:auto;height:340px}
+ .hot .phone{max-width:320px;margin:0 auto calc(clamp(64px,9vw,120px)*-1);height:520px;border-bottom:0;border-radius:44px 44px 0 0}
+ .hot .wrap{gap:44px}
+ .side,.side.l{gap:4px}.side{left:calc(50% + var(--w)/2 + 8px)}.side.l{right:calc(50% + var(--w)/2 + 8px)}
+ .side i{height:240px;width:42px}.side i+i{height:170px;width:34px}
+}
+@media(max-width:480px){.acts .button,.paper .button{width:100%}.new dl{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<header class="wrap"><img src="icon.png" width="36" height="36" alt="">Gym-X<a href="#install">How to install</a></header>
 <main>
-<svg viewBox="0 0 400 130" aria-hidden="true"><path stroke="#8d8a86" stroke-width="12" d="M0 65h400"/><g><rect x="96" y="10" width="34" height="110" rx="6" fill="#ff6a3d"/><rect x="70" y="26" width="20" height="78" rx="6" fill="#e8e5e0"/><rect x="50" y="42" width="14" height="46" rx="5" fill="#5a5550"/><rect x="270" y="10" width="34" height="110" rx="6" fill="#ff6a3d"/><rect x="310" y="26" width="20" height="78" rx="6" fill="#e8e5e0"/><rect x="336" y="42" width="14" height="46" rx="5" fill="#5a5550"/></g></svg>
-<h1 id="title">Gym-X</h1>
-<p id="text">A simple workout planner and logger for Android. Train with your friends and cheer each other on.</p>
-<div class="code" id="box" hidden><span>Friend code</span><b id="code"></b></div>
+<section class="hero">
+<div class="wrap">
+<h1 id="title"><span>Plan it.</span> <span>Lift it.</span> <span>Share it.</span></h1>
+<p class="soft" id="text">A simple workout planner and logger for Android. Train with your friends and cheer each other on.</p>
+<div class="code" id="box" hidden>Friend code<b id="code"></b></div>
+<div class="acts">
 <a class="button main" id="open" hidden>Add my friend</a>
-<a class="button" id="get" href="https://github.com/Ellio-Dredd/gymx/releases/latest/download/Gym-X.apk">Get Gym-X for Android</a>
-<ol>
-<li>Tap "Get Gym-X" and open the file. Android asks if you allow installing from your browser.</li>
-<li id="back">Open Gym-X and look around.</li>
-</ol>
-<section>
+<a class="button main" id="get" href="https://github.com/Ellio-Dredd/gymx/releases/latest/download/Gym-X.apk">Get Gym-X for Android</a>
+</div>
+<p class="soft size" id="size">Version 0.8, only 2.4 MB. Needs Android 8 or newer.</p>
+</div>
+<div class="lift">
+<div class="bar"></div>
+<div class="side l"><i></i><i></i><i></i></div><div class="side"><i></i><i></i><i></i></div>
+<div class="phone"><img src="img/today.webp" width="640" height="1375" alt="The Today screen: Pull day with five exercises and a Start workout button"></div>
+</div>
+</section>
+
+<section class="band wrap">
+<h2>Open it and start lifting</h2>
+<div class="three">
+<div class="tile"><h3>Your week, your way</h3><p>Get a plan that fits you, or build your own. Hold a workout and drag it to another day.</p><div class="phone"><img src="img/plan.webp" width="640" height="1375" loading="lazy" alt="The Plan screen with workouts on Monday, Wednesday and Saturday"></div></div>
+<div class="tile"><div class="phone low"><img src="img/rest.webp" width="640" height="1375" loading="lazy" alt="A rest timer counting down during a deadlift workout"></div><h3>It counts your rest</h3><p>Log a set and the timer starts by itself. It tells you when it's time to lift again.</p></div>
+<div class="tile"><h3>See every move</h3><p>Each exercise has a moving picture and short steps, so you know what to do.</p><div class="phone"><img src="img/move.webp" width="640" height="1375" loading="lazy" alt="How to do a bench press, with a drawing and steps"></div></div>
+</div>
+</section>
+
+<section class="hot">
+<div class="wrap band">
+<div>
+<h2>Better with your friends</h2>
+<p>See each other's week, share workouts and photos, react, comment and earn badges. Pick a gym buddy as your picture, or use your own photo.</p>
+<div class="pals" id="pals"></div>
+<small><b>Never shared:</b> your body weight, progress photos, email and how much you lift.</small>
+</div>
+<div class="phone"><img src="img/friends.webp" width="640" height="1375" loading="lazy" alt="The Friends screen with this week's workouts, badges and a friend request"></div>
+</div>
+</section>
+
+<section class="band wrap new">
 <h2>New in version 0.8</h2>
-<ul>
-<li><b>Notifications</b> when friends react, comment or want to add you</li>
-<li><b>Drag and drop</b> to plan your week</li>
-<li><b>Gym buddies:</b> pick a cute animal or your own photo</li>
-<li><b>A feed</b> for workouts and photos, with reactions and comments</li>
-</ul>
-<p>Already have Gym-X? Tap "Get Gym-X" and install it over the old one. Your workouts stay.</p>
+<dl>
+<div><dt>Notifications</dt><dd>Know when friends react, comment or want to add you.</dd></div>
+<div><dt>Drag and drop</dt><dd>Move workouts around your week with your finger.</dd></div>
+<div><dt>Gym buddies</dt><dd>Twelve cute animals to pick from, or your own photo.</dd></div>
+<div><dt>A feed</dt><dd>Workouts and photos from friends, with reactions and comments.</dd></div>
+</dl>
+</section>
+
+<section class="paper" id="install">
+<div class="wrap band">
+<h2>Install it in a minute</h2>
+<ol>
+<li><h3>Download</h3><p>Tap "Get Gym-X" on your Android phone and open the file.</p></li>
+<li><h3>Allow it</h3><p>Android asks if you allow installing from your browser. Say yes, then tap Install.</p></li>
+<li><h3 id="last">Look around</h3><p id="back">Open Gym-X. A short tour shows you where everything is.</p></li>
+</ol>
+<a class="button main" href="https://github.com/Ellio-Dredd/gymx/releases/latest/download/Gym-X.apk">Get Gym-X for Android</a>
+<p class="note"><b>Already have Gym-X?</b> Install it over the old one. Your workouts stay.</p>
+</div>
 </section>
 </main>
+<footer class="wrap">Gym-X for Android. The screens show made-up people.</footer>
 <script>
+{
+const by = id => document.getElementById(id);
+for (const name of ['fox','lion','panda','bear','cat','gorilla','rabbit','frog','koala','tiger','pig','penguin']) {
+  const pic = new Image(160, 160);
+  pic.loading = 'lazy'; pic.alt = name; pic.src = 'img/' + name + '.webp';
+  by('pals').append(pic);
+}
 // The code is only read here on your phone. Anything after the # is never sent to this website.
 const code = (location.hash.slice(1).toUpperCase().match(/^[A-Z0-9]{8}$/) || [])[0];
 if (code) {
-  const by = id => document.getElementById(id);
   by('title').textContent = 'A friend wants to train with you';
-  by('text').textContent = "See each other's week and cheer each other on.";
+  by('text').textContent = "Get the app, then add your friend. You'll see each other's week and cheer each other on.";
   by('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
   by('open').href = 'gymx://friend?code=' + code;
+  by('get').classList.remove('main');
+  by('last').textContent = 'Add your friend';
   by('back').textContent = 'Come back to this page and tap "Add my friend".';
   by('box').hidden = by('open').hidden = false;
 }
-addEventListener('hashchange', () => location.reload());
+// Only a new invite reloads the page, not a tap on "How to install".
+addEventListener('hashchange', () => { if (/^#[A-Z0-9]{8}$/i.test(location.hash)) location.reload(); });
+}
 </script>
 </body>
 </html>
